@@ -15,7 +15,6 @@ import java.io.IOException;
 import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
-import java.util.List;
 import java.util.Random;
 
 /**
@@ -43,7 +42,6 @@ public class BadIOGUI {
         final JPanel canvas = new JPanel();
         canvas.setLayout(new BorderLayout());
         final JButton write = new JButton("Write on file");
-        canvas.add(write, BorderLayout.CENTER);
         frame.setContentPane(canvas);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         /*
@@ -67,8 +65,31 @@ public class BadIOGUI {
                 }
             }
         });
+        /* my code */
+        final JPanel newJPanel = new JPanel();
+        newJPanel.setLayout(new BoxLayout(newJPanel, BoxLayout.X_AXIS));
+        canvas.add(newJPanel, BorderLayout.CENTER);
+        newJPanel.add(write);
+        final JButton read = new JButton("read");
+        newJPanel.add(read);
+        read.addActionListener(new ActionListener() {
+
+            @Override
+            public void actionPerformed(final ActionEvent e) {
+                try {
+                    System.out.println(Files.readAllLines(new File(PATH).toPath())); //NOPMD i need to print in out.
+                } catch (final IOException ex) {
+                    JOptionPane.showMessageDialog(frame, ex, "Error", JOptionPane.ERROR_MESSAGE);
+                    ex.printStackTrace(); // NOPMD: allowed as this is just an exercise
+                }
+            }
+
+        });
     }
 
+    /**
+     * Visualize the Jframe crete resizing in base the size screen.
+     */
     private void display() {
         /*
          * Make the frame one fifth the resolution of the screen. This very method is
@@ -88,6 +109,7 @@ public class BadIOGUI {
          * on screen. Results may vary, but it is generally the best choice.
          */
         frame.setLocationByPlatform(true);
+        frame.pack();
         /*
          * OK, ready to push the frame onscreen
          */
